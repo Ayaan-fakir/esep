@@ -1,0 +1,613 @@
+!pip install numpy pandas scikit-learn tensorflow
+
+================================================================================
+Q1 Smart Security System
+================================================================================
+Concept to be Used: Perceptron Algorithm (AND Gate)
+Problem Statement: A smart security system grants access only when both a valid ID card and biometric verification are available. Develop a model to determine whether access should be granted.
+
+Dataset (CSV Format):
+ID Card,Biometric,Access
+0,0,0
+0,1,0
+1,0,0
+1,1,1
+
+Code:
+from sklearn.linear_model import Perceptron
+
+X = [[0, 0], [0, 1], [1, 0], [1, 1]]
+y = [0, 0, 0, 1]
+
+model = Perceptron(max_iter=1000, tol=None)
+model.fit(X, y)
+print("Output:", model.predict(X))
+
+
+================================================================================
+Q2 Workshop Registration
+================================================================================
+Concept to be Used: Perceptron Algorithm (OR Gate)
+Problem Statement: A student can attend a workshop if registered either online or offline. Determine eligibility.
+
+Dataset (CSV Format):
+Online,Offline,Eligible
+0,0,0
+0,1,1
+1,0,1
+1,1,1
+
+Code:
+from sklearn.linear_model import Perceptron
+
+X = [[0, 0], [0, 1], [1, 0], [1, 1]]
+y = [0, 1, 1, 1]
+
+model = Perceptron(max_iter=1000, tol=None)
+model.fit(X, y)
+print("Output:", model.predict(X))
+
+
+================================================================================
+Q3 Smart Lighting System
+================================================================================
+Concept to be Used: Multi-Layer Perceptron (MLPClassifier)
+Problem Statement: A light turns ON only when exactly one of two switches is ON. Simulate the system.
+
+Dataset (CSV Format):
+SwitchA,SwitchB,Light
+0,0,0
+0,1,1
+1,0,1
+1,1,0
+
+Code:
+from sklearn.neural_network import MLPClassifier
+
+X = [[0, 0], [0, 1], [1, 0], [1, 1]]
+y = [0, 1, 1, 0]
+
+model = MLPClassifier(hidden_layer_sizes=(4,),
+                      activation='tanh',
+                      solver='lbfgs',
+                      max_iter=5000,
+                      random_state=42)
+model.fit(X, y)
+print("Output:", model.predict(X))
+
+
+================================================================================
+Q4 Student Performance
+================================================================================
+Concept to be Used: Backpropagation using MLP Classifier
+Problem Statement: Predict whether a student will pass based on study hours.
+
+Dataset (CSV Format):
+Study Hours,Result
+1,0
+2,0
+3,0
+4,1
+5,1
+6,1
+
+Code:
+from sklearn.neural_network import MLPClassifier
+from sklearn.preprocessing import StandardScaler
+from sklearn.pipeline import make_pipeline
+
+X = [[1], [2], [3], [4], [5], [6]]
+y = [0, 0, 0, 1, 1, 1]
+
+model = make_pipeline(
+    StandardScaler(),
+    MLPClassifier(hidden_layer_sizes=(4,),
+                  solver='lbfgs',
+                  max_iter=5000,
+                  random_state=42)
+)
+model.fit(X, y)
+print("Output:", model.predict(X))
+
+
+================================================================================
+Q5 Examination Eligibility
+================================================================================
+Concept to be Used: Backpropagation using MLP Classifier
+Problem Statement: Predict examination eligibility using attendance percentage.
+
+Dataset (CSV Format):
+Attendance,Eligible
+50,0
+60,0
+70,0
+75,1
+80,1
+90,1
+
+Code:
+from sklearn.neural_network import MLPClassifier
+from sklearn.preprocessing import StandardScaler
+from sklearn.pipeline import make_pipeline
+
+X = [[50], [60], [70], [75], [80], [90]]
+y = [0, 0, 0, 1, 1, 1]
+
+model = make_pipeline(
+    StandardScaler(),
+    MLPClassifier(hidden_layer_sizes=(4,),
+                  solver='lbfgs',
+                  max_iter=5000,
+                  random_state=42)
+)
+model.fit(X, y)
+print("Output:", model.predict(X))
+
+
+================================================================================
+Q6 Employee Training
+================================================================================
+Concept to be Used: SGD Classifier
+Problem Statement: Predict employee training eligibility using performance score.
+
+Dataset (CSV Format):
+Score,Eligible
+10,0
+20,0
+30,0
+40,1
+50,1
+60,1
+
+Code:
+from sklearn.linear_model import SGDClassifier
+from sklearn.preprocessing import StandardScaler
+from sklearn.pipeline import make_pipeline
+
+X = [[10], [20], [30], [40], [50], [60]]
+y = [0, 0, 0, 1, 1, 1]
+
+model = make_pipeline(
+    StandardScaler(),
+    SGDClassifier(loss='perceptron',
+                  max_iter=5000,
+                  tol=None,
+                  random_state=42)
+)
+model.fit(X, y)
+print("Output:", model.predict(X))
+
+
+================================================================================
+Q7 Recruitment Screening
+================================================================================
+Concept to be Used: SGDClassifier
+Problem Statement: Predict candidate shortlisting using aptitude score.
+
+Dataset (CSV Format):
+AptitudeScore,Shortlisted
+30,0
+40,0
+50,0
+60,1
+70,1
+80,1
+
+Code:
+from sklearn.linear_model import SGDClassifier
+from sklearn.preprocessing import StandardScaler
+from sklearn.pipeline import make_pipeline
+
+X = [[30], [40], [50], [60], [70], [80]]
+y = [0, 0, 0, 1, 1, 1]
+
+model = make_pipeline(
+    StandardScaler(),
+    SGDClassifier(loss='perceptron',
+                  max_iter=5000,
+                  tol=None,
+                  random_state=42)
+)
+model.fit(X, y)
+print("Output:", model.predict(X))
+
+
+================================================================================
+Q8 Image Feature Extraction
+================================================================================
+Concept to be Used: Convolution Operation (CNN Concept)
+Problem Statement: Apply a 3x3 filter on the given image matrix and display the convolution result.
+
+Dataset (CSV Format):
+1,2,3
+4,5,6
+7,8,9
+
+Code:
+image = [
+    [1, 2, 3],
+    [4, 5, 6],
+    [7, 8, 9]
+]
+
+filter = [
+    [1, 1, 1],
+    [1, 1, 1],
+    [1, 1, 1]
+]
+
+result = 0
+for i in range(3):
+    for j in range(3):
+        result = result + image[i][j] * filter[i][j]
+
+print("Convolution Output:", result)
+
+
+================================================================================
+Q9 Sales Forecast
+================================================================================
+Concept to be Used: Sequence Prediction (RNN Concept)
+Problem Statement: Given the sequence 10,20,30,40,50 predict the next value.
+
+Dataset (CSV Format):
+Value
+10
+20
+30
+40
+50
+
+Code:
+import numpy as np
+from tensorflow.keras.models import Sequential
+from tensorflow.keras.layers import SimpleRNN, Dense
+
+data = np.array([10, 20, 30, 40, 50], dtype='float32') / 100
+X = []
+y = []
+
+for i in range(3):
+    X.append(data[i:i+2])
+    y.append(data[i+2])
+
+X = np.array(X).reshape(3, 2, 1)
+y = np.array(y)
+
+model = Sequential([
+    SimpleRNN(8, input_shape=(2, 1)),
+    Dense(1)
+])
+
+model.compile(optimizer='adam', loss='mse')
+model.fit(X, y, epochs=500, verbose=0)
+
+test = np.array([[[0.4], [0.5]]])
+prediction = model.predict(test, verbose=0)
+print("Next Value:", round(float(prediction[0][0] * 100)))
+
+
+================================================================================
+Q10 Data Compression
+================================================================================
+Concept to be Used: PCA Reconstruction (Autoencoder Concept)
+Problem Statement: Reduce and reconstruct the dataset using PCA.
+
+Dataset (CSV Format):
+Feature1,Feature2
+1,2
+2,3
+3,4
+4,5
+
+Code:
+from sklearn.decomposition import PCA
+
+X = [
+    [1, 2],
+    [2, 3],
+    [3, 4],
+    [4, 5]
+]
+
+pca = PCA(n_components=1)
+reduced = pca.fit_transform(X)
+reconstructed = pca.inverse_transform(reduced)
+
+print("Reduced Data:")
+print(reduced)
+print("Reconstructed Data:")
+print(reconstructed)
+
+
+================================================================================
+Q11 Safety Alarm
+================================================================================
+Concept to be Used: Perceptron Algorithm (NAND Gate)
+Problem Statement: Activate the alarm unless both sensors are ON simultaneously.
+
+Dataset (CSV Format):
+S1,S2,Alarm
+0,0,1
+0,1,1
+1,0,1
+1,1,0
+
+Code:
+from sklearn.linear_model import Perceptron
+
+X = [[0, 0], [0, 1], [1, 0], [1, 1]]
+y = [1, 1, 1, 0]
+
+model = Perceptron(max_iter=1000, tol=None)
+model.fit(X, y)
+print("Output:", model.predict(X))
+
+
+================================================================================
+Q12 Silent Room
+================================================================================
+Concept to be Used: Perceptron Algorithm (NOR Gate)
+Problem Statement: Generate output only when both sensors are OFF.
+
+Dataset (CSV Format):
+S1,S2,Output
+0,0,1
+0,1,0
+1,0,0
+1,1,0
+
+Code:
+from sklearn.linear_model import Perceptron
+
+X = [[0, 0], [0, 1], [1, 0], [1, 1]]
+y = [1, 0, 0, 0]
+
+model = Perceptron(max_iter=1000, tol=None)
+model.fit(X, y)
+print("Output:", model.predict(X))
+
+
+================================================================================
+Q13 Promotion Prediction
+================================================================================
+Concept to be Used: Multi-Layer Perceptron (MLPClassifier)
+Problem Statement: Predict employee promotion based on performance rating.
+
+Dataset (CSV Format):
+Rating,Promotion
+1,0
+2,0
+3,0
+4,1
+5,1
+6,1
+
+Code:
+from sklearn.neural_network import MLPClassifier
+from sklearn.preprocessing import StandardScaler
+from sklearn.pipeline import make_pipeline
+
+X = [[1], [2], [3], [4], [5], [6]]
+y = [0, 0, 0, 1, 1, 1]
+
+model = make_pipeline(
+    StandardScaler(),
+    MLPClassifier(hidden_layer_sizes=(4,),
+                  solver='lbfgs',
+                  max_iter=5000,
+                  random_state=42)
+)
+model.fit(X, y)
+print("Output:", model.predict(X))
+
+
+================================================================================
+Q14 Loan Approval
+================================================================================
+Concept to be Used: Backpropagation using MLPClassifier
+Problem Statement: Predict loan approval using monthly income.
+
+Dataset (CSV Format):
+Income,Approved
+10000,0
+15000,0
+20000,0
+30000,1
+40000,1
+50000,1
+
+Code:
+from sklearn.neural_network import MLPClassifier
+from sklearn.preprocessing import StandardScaler
+from sklearn.pipeline import make_pipeline
+
+X = [[10000], [15000], [20000], [30000], [40000], [50000]]
+y = [0, 0, 0, 1, 1, 1]
+
+model = make_pipeline(
+    StandardScaler(),
+    MLPClassifier(hidden_layer_sizes=(4,),
+                  solver='lbfgs',
+                  max_iter=5000,
+                  random_state=42)
+)
+model.fit(X, y)
+print("Output:", model.predict(X))
+
+
+================================================================================
+Q15 Placement Eligibility
+================================================================================
+Concept to be Used: Backpropagation using MLPClassifier
+Problem Statement: Predict placement eligibility using CGPA.
+
+Dataset (CSV Format):
+CGPA,Eligible
+4,0
+5,0
+6,0
+7,1
+8,1
+9,1
+
+Code:
+from sklearn.neural_network import MLPClassifier
+from sklearn.preprocessing import StandardScaler
+from sklearn.pipeline import make_pipeline
+
+X = [[4], [5], [6], [7], [8], [9]]
+y = [0, 0, 0, 1, 1, 1]
+
+model = make_pipeline(
+    StandardScaler(),
+    MLPClassifier(hidden_layer_sizes=(4,),
+                  solver='lbfgs',
+                  max_iter=5000,
+                  random_state=42)
+)
+model.fit(X, y)
+print("Output:", model.predict(X))
+
+
+================================================================================
+Q16 Scholarship Selection
+================================================================================
+Concept to be Used: SGDClassifier
+Problem Statement: Predict scholarship selection using academic score.
+
+Dataset (CSV Format):
+Score,Scholarship
+40,0
+50,0
+60,0
+70,1
+80,1
+90,1
+
+Code:
+from sklearn.linear_model import SGDClassifier
+from sklearn.preprocessing import StandardScaler
+from sklearn.pipeline import make_pipeline
+
+X = [[40], [50], [60], [70], [80], [90]]
+y = [0, 0, 0, 1, 1, 1]
+
+model = make_pipeline(
+    StandardScaler(),
+    SGDClassifier(loss='perceptron',
+                  max_iter=5000,
+                  tol=None,
+                  random_state=42)
+)
+model.fit(X, y)
+print("Output:", model.predict(X))
+
+
+================================================================================
+Q17 Image Processing
+================================================================================
+Concept to be Used: Convolution Operation (CNN Concept)
+Problem Statement: Apply convolution on the given matrix using a 3x3 filter of ones.
+
+Dataset (CSV Format):
+2,1,0
+1,3,2
+0,2,4
+
+Code:
+image = [
+    [2, 1, 0],
+    [1, 3, 2],
+    [0, 2, 4]
+]
+
+filter = [
+    [1, 1, 1],
+    [1, 1, 1],
+    [1, 1, 1]
+]
+
+result = 0
+for i in range(3):
+    for j in range(3):
+        result = result + image[i][j] * filter[i][j]
+
+print("Convolution Output:", result)
+
+
+================================================================================
+Q18 Production Forecast
+================================================================================
+Concept to be Used: Sequence Prediction (RNN Concept)
+Problem Statement: Given the sequence 5,10,15,20,25 predict the next value.
+
+Dataset (CSV Format):
+Value
+5
+10
+15
+20
+25
+
+Code:
+import numpy as np
+from tensorflow.keras.models import Sequential
+from tensorflow.keras.layers import SimpleRNN, Dense
+
+data = np.array([5, 10, 15, 20, 25], dtype='float32') / 100
+X = []
+y = []
+
+for i in range(3):
+    X.append(data[i:i+2])
+    y.append(data[i+2])
+
+X = np.array(X).reshape(3, 2, 1)
+y = np.array(y)
+
+model = Sequential([
+    SimpleRNN(8, input_shape=(2, 1)),
+    Dense(1)
+])
+
+model.compile(optimizer='adam', loss='mse')
+model.fit(X, y, epochs=500, verbose=0)
+
+test = np.array([[[0.2], [0.25]]])
+prediction = model.predict(test, verbose=0)
+print("Next Value:", round(float(prediction[0][0] * 100)))
+
+
+================================================================================
+Q19 Feature Reduction
+================================================================================
+Concept to be Used: PCA Feature Reduction (Autoencoder Concept)
+Problem Statement: Reduce Height and Weight data to one dimension.
+
+Dataset (CSV Format):
+Height,Weight
+150,50
+155,55
+160,60
+165,65
+
+Task: Read the dataset, apply the specified concept, train/build the model where applicable, and display the output.
+
+Code:
+from sklearn.decomposition import PCA
+
+X = [
+    [150, 50],
+    [155, 55],
+    [160, 60],
+    [165, 65]
+]
+
+pca = PCA(n_components=1)
+reduced = pca.fit_transform(X)
+print("Reduced Data:")
+print(reduced)
+```[cite: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+
+*(Note: Minor OCR syntax artifacts from the PDF—such as missing commas, stray `$` signs, unclosed parentheses in Q10, and missing indentation in loops—have been cleaned up so the Python code runs properly when copied.)*
